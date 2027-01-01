@@ -1,4 +1,3 @@
-import type { GetServerSideProps } from "next";
 import { docsPages } from "@/config/docs";
 
 const allDocsPages = docsPages.map((category) => category.items).flat();
@@ -23,18 +22,12 @@ function generateSiteMap() {
  `;
 }
 
-function SiteMap() {}
+export const dynamic = "force-static";
 
-export const getServerSideProps: GetServerSideProps = async ({ res }) => {
-  const sitemap = generateSiteMap();
-
-  res.setHeader("Content-Type", "text/xml");
-  res.write(sitemap);
-  res.end();
-
-  return {
-    props: {},
-  };
-};
-
-export default SiteMap;
+export function GET() {
+  return new Response(generateSiteMap(), {
+    headers: {
+      "Content-Type": "text/xml",
+    },
+  });
+}

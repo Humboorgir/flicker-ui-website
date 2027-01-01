@@ -1,3 +1,5 @@
+"use client";
+
 import type { DropdownProps } from "./dropdown";
 
 import { cn } from "@/lib/utils";

@@ -9,6 +9,8 @@ import { readFileSync } from "fs";
 import * as path from "path";
 import * as url from "url";
 const __dirname = url.fileURLToPath(new URL(".", import.meta.url));
+const DOCS_DIRECTORY = path.join(__dirname, "src/content/docs");
+const COMPONENT_DIRECTORY = path.join(__dirname, "src/components/ui");
 
 /** @type {import('rehype-pretty-code').Options} */
 const options = {
@@ -59,33 +61,37 @@ const nextConfig = {
 
           let componentCode = null;
           if (componentName) {
-            componentCode = readFileSync(`./src/components/ui/${componentName}/${componentName}.tsx`, {
-              encoding: "utf-8",
-            });
+            componentCode = readFileSync(
+              path.join(COMPONENT_DIRECTORY, componentName, `${componentName}.tsx`),
+              { encoding: "utf-8" }
+            );
             componentCode = JSON.stringify(componentCode);
           }
 
-          let codeTop = `import DocsLayout from "@/layouts/docsLayout";`;
+          const trimmedBody = body.trimStart();
+          const imports = trimmedBody.match(/^(?:import[^\n]*\n)+/);
+          const importsSource = imports ? imports[0] : "";
+          const markdownBody = imports ? trimmedBody.slice(imports[0].length) : trimmedBody;
 
-          let codeBottom = `export default function Page({ children }) {
-            const tableOfContent = ${JSON.stringify(tableOfContent)}
-            return (
-              <DocsLayout componentCode={${componentCode}} tableOfContent={tableOfContent} meta={${JSON.stringify(
-            meta
-          )}}>
-                {children}
-              </DocsLayout>
-            );
-          }`;
+          const docsPage = `<DocsPage
+            componentCode={${componentCode}}
+            tableOfContent={${JSON.stringify(tableOfContent)}}
+            meta={${JSON.stringify(meta)}}
+          >
 
-          return [codeTop, body, codeBottom].join("\n\n");
+          ${markdownBody}
+
+          </DocsPage>`;
+
+          const importsBlock = `${importsSource}${importsSource ? "\n" : ""}import DocsPage from "@/components/docs/docs-page";`;
+          return `${importsBlock}\n\n${docsPage}`;
         }),
       ];
     }
 
     config.module.rules.push({
       test: /\.mdx$/,
-      include: [path.join(__dirname, "src/pages/docs/")],
+      include: [DOCS_DIRECTORY],
       use: mdxLoader(),
     });
 

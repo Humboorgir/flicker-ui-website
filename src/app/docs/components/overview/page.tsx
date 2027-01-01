@@ -9,6 +9,13 @@ import Link from "next/link";
 import { LuTextCursor as TypingCursor } from "react-icons/lu";
 import { FcCursor as Cursor } from "react-icons/fc";
 import Skeleton from "@/components/ui/skeleton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Components ~ Flicker UI",
+  description:
+    "Components that would generally make up a web application. More case-specific pieces of code can be found in snippets.",
+};
 
 const Page = () => {
   const components = [
@@ -293,13 +300,18 @@ const Page = () => {
   );
 };
 
-Page.getLayout = function Layout(Page: React.ReactElement) {
+export const dynamic = "force-static";
+
+export default function ComponentsOverview() {
   const metadata = {
     title: "Components",
     description:
       "Components that would generally make up a web application. More case-specific pieces of code can be found in snippets.",
   };
-  return <DocsLayout meta={metadata}>{Page}</DocsLayout>;
-};
 
-export default Page;
+  return (
+    <DocsLayout meta={metadata}>
+      <Page />
+    </DocsLayout>
+  );
+}

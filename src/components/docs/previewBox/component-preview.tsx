@@ -1,3 +1,5 @@
+"use client";
+
 import LoadingSpinner from "@/components/ui/loading-spinner";
 import React, { Suspense } from "react";
 import { motion } from "framer-motion";

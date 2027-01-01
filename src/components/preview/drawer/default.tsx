@@ -1,3 +1,5 @@
+"use client";
+
 import { DrawerTrigger, Drawer } from "@/components/ui/drawer";
 import { useState } from "react";
 
