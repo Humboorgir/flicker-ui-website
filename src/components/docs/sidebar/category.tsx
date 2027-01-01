@@ -1,8 +1,10 @@
+"use client";
+
 import Button from "@/components/ui/button";
 import Typography from "@/components/ui/typography";
 
 import { useState } from "react";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -19,7 +21,7 @@ type CategoryProps = {
 };
 
 const Category = ({ category }: CategoryProps) => {
-  const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(true);
   const easeOut = [0, 0, 0.2, 1];
   const duration = category.items.length > 3 ? 0.35 : 0.3;
@@ -68,7 +70,7 @@ const Category = ({ category }: CategoryProps) => {
             className="origin-bottom">
             {category.items &&
               category.items.map((item, i) => {
-                const isCurrentPage = router.pathname == item.href;
+                const isCurrentPage = pathname == item.href;
 
                 return (
                   <Button

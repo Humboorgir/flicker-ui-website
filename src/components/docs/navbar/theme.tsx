@@ -1,3 +1,5 @@
+"use client";
+
 import Select from "@/components/ui/select";
 
 import { useTheme } from "next-themes";

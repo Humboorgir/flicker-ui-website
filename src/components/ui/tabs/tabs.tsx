@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "@/components/ui/button";
 
 import React, { useContext, useState, createContext, memo, useMemo, useEffect, useRef } from "react";

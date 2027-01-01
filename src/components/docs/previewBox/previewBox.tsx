@@ -1,3 +1,5 @@
+"use client";
+
 import type { TabsProps } from "@/components/ui/tabs/tabs";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";

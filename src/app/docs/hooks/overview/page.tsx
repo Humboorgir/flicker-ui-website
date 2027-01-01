@@ -5,6 +5,14 @@ import Typography from "@/components/ui/typography";
 import Row from "@/components/ui/row";
 
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Hooks ~ Flicker UI",
+  description:
+    "Custom hooks that are widely used in web applications. A custom React hook is like a utility function that uses React hooks.",
+};
+
 const Page = () => {
   const hooks = [
     { title: "usePrevious", description: "Tracks the previous value of a React state." },
@@ -39,13 +47,18 @@ const Page = () => {
   );
 };
 
-Page.getLayout = function Layout(Page: React.ReactElement) {
+export const dynamic = "force-static";
+
+export default function HooksOverview() {
   const metadata = {
     title: "Hooks",
     description:
       "Custom hooks that are widely used in web applications. A custom React hook is like a utility function that uses React hooks.",
   };
-  return <DocsLayout meta={metadata}>{Page}</DocsLayout>;
-};
 
-export default Page;
+  return (
+    <DocsLayout meta={metadata}>
+      <Page />
+    </DocsLayout>
+  );
+}

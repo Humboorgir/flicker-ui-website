@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "@/components/ui/button";
 import Row from "@/components/ui/row";
 import { DrawerTrigger } from "@/components/ui/drawer";

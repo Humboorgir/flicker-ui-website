@@ -1,3 +1,5 @@
+"use client";
+
 import type { SelectProps } from "./select";
 
 import { cn } from "@/lib/utils";

@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import React, { createContext, useContext, useId, useMemo, useState } from "react";
 import { AnimatePresence, HTMLMotionProps, motion } from "framer-motion";

@@ -1,3 +1,5 @@
+"use client";
+
 import Button, { buttonVariants } from "@/components/ui/button";
 import { VariantProps } from "class-variance-authority";
 

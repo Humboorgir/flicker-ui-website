@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, cubicBezier, AnimatePresence } from "framer-motion";
 
 import { cn } from "@/lib/utils";
